@@ -3,8 +3,8 @@
 Eddy is built on other people's work. This file lists what that work is, who did
 it, and what it is doing here.
 
-This is a hand copy until eddy is registered with the `stoatworks-backend` repo, whose
-`scripts/sync-attributions.py` will then generate it from the master lists.
+It is generated — the master lists live in the `stoatworks-backend` repo and are
+pushed out by `scripts/sync-attributions.py`. Edit it there, not here.
 
 ## Code we derived from other people's work
 
@@ -12,7 +12,7 @@ Someone else solved this first, and this project would not exist in its current 
 
 ### The plugins' shape, the harness and the tooling — Stoatworks lorenz, coralline, fanfold, honeydew and isohypse
 
-<https://github.com/stoatworks-labs/lorenz>, <https://github.com/stoatworks-labs/coralline>  
+<https://github.com/stoatworks-labs/lorenz>  
 Licence: MIT  
 Copyright: Stoatworks Labs
 
@@ -70,10 +70,10 @@ What the implementation is measured against.
 
 - **Curl noise** — R. Bridson, J. Hourihan and M. Nordenstam, "Curl-Noise for Procedural Fluid Flow", ACM SIGGRAPH 2007. The velocity as the curl of a noise stream function, and the ramp that makes a wall a streamline (their smooth step R(s) = 15/8 s − 10/8 s³ + 3/8 s⁵). Implemented from the paper; no code consulted.
 - **Improved gradient noise** — K. Perlin, "Improving Noise", ACM SIGGRAPH 2002: the quintic fade and the twelve edge gradients, with analytic derivatives.
-- **Turbulence spectra** — the k^−3 (enstrophy-cascade) and k^−5/3 (Kolmogorov 1941) laws the Turbulence control runs between; `eytest --spectrum` measures them.
-- **Classical fourth-order Runge-Kutta** — every tracer is stepped by RK4 at a fixed step; `eytest --rk4` holds the GPU to a double-precision reference.
-- **Rec. ITU-R BT.709 luma** — the Over's clip luma, its stream function and its motion.
-- **PCG hashing (M. E. O'Neill, 2014)** — the noise's lattice hash and the seeds' jitter.
+- **Turbulence spectra** — The k^−3 (enstrophy-cascade) and k^−5/3 (Kolmogorov 1941) laws the Turbulence control runs between; eytest --spectrum measures them.
+- **Classical fourth-order Runge-Kutta** — Every tracer is stepped by RK4 at a fixed step; eytest --rk4 holds the GPU to a double-precision reference.
+- **Rec. ITU-R BT.709 luma** — The Over's clip luma, its stream function and its motion.
+- **PCG hashing (M. E. O'Neill, 2014)** — The noise's lattice hash and the seeds' jitter.
 
 ## Getting this wrong
 

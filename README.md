@@ -2,8 +2,9 @@
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. It has been run **once in
-> Resolume Arena 7.29.0 on macOS**, never in Avenue, and never built on Windows (see
-> [Status](#status)). Everything below is measured by an offline harness, `eytest`,
+> Resolume Arena 7.29.0 on macOS**, never in Avenue. The Windows build compiles in the
+> release workflow (first time, clean); it has not yet been loaded into Arena on Windows
+> (see [Status](#status)). Everything below is measured by an offline harness, `eytest`,
 > that drives the real plugin class through the same `ProcessOpenGL` a host calls, in a
 > headless GL context on a synthetic clock, at 640x360 and 320x180 on this Mac's GPU and
 > on Apple's software renderer, and by a host-shaped loader (oxbow) that reads both
@@ -168,8 +169,8 @@ Palette and Hue are overridden by Colour By Clip.
 ## Status
 
 **v0.1.0, 2026-12-13, and honestly early.** Run in Resolume Arena 7.29.0 on macOS once
-(below); never in Avenue; never built on Windows (the workflows are the template's and have never run: the repo
-has no remote). A host-shaped loader (oxbow) reads both plugins' names, ids and types
+(below); never in Avenue. Windows compiles in the release workflow (windows-2022, MSVC,
+GLEW from vcpkg) but has not yet been run in Arena. A host-shaped loader (oxbow) reads both plugins' names, ids and types
 from the universal bundles and renders through them. Everything below was measured on
 macOS (Apple Silicon, Metal-backed OpenGL 4.1) at 640x360 and 320x180; the derivations
 and every number are in [AGENTS.md](AGENTS.md).
@@ -178,8 +179,8 @@ and every number are in [AGENTS.md](AGENTS.md).
 
 Driven over Arena's REST API, judged from its own output (monitor snapshots at 1920x1080):
 
-- Both register (EY01 source, EY02 effect), with 25 and 31 parameters plus Arena's
-  Opacity on the Over; every default matches the harness. Arena's log shows no error
+- Both register (EY01 source, EY02 effect), with 25 and 31 parameters (26 and 32 in
+  the release, which adds the User guide button) plus Arena's Opacity on the Over; every default matches the harness. Arena's log shows no error
   from either.
 - The default picture after 10 s matches the harness's: mean level 208.48 against
   208.53, ink cover 19.4% against 19.2%.

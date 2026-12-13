@@ -275,8 +275,8 @@ walls stay walls.
 - That Resolume calls the plugin as oxbow does: checked in Arena 7.29.0 on macOS once
   (2026-12-13, see the README's Status); Avenue, Windows and other Arena versions are
   still assumed.
-- That Windows/MSVC builds: the workflows are copied from the template and have
-  never run (no remote).
+- **Windows** compiles in release.yml (windows-2022, MSVC, GLEW from vcpkg; first time
+  clean, no warnings, 2026-12-13); the CMake's WIN32 branch is lorenz's.
 - Sync from a real host's SetBeatInfo: only the harness's synthetic transport.
 
 ## Would this hold on another rasteriser, at another raster?
