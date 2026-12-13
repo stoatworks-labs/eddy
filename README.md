@@ -1,8 +1,8 @@
 # eddy
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
-> (Anthropic), directed and reviewed by a human author. It has **never been loaded in
-> Resolume** (Arena or Avenue), on any platform, and never built on Windows (see
+> (Anthropic), directed and reviewed by a human author. It has been run **once in
+> Resolume Arena 7.29.0 on macOS**, never in Avenue, and never built on Windows (see
 > [Status](#status)). Everything below is measured by an offline harness, `eytest`,
 > that drives the real plugin class through the same `ProcessOpenGL` a host calls, in a
 > headless GL context on a synthetic clock, at 640x360 and 320x180 on this Mac's GPU and
@@ -167,12 +167,41 @@ Palette and Hue are overridden by Colour By Clip.
 
 ## Status
 
-**v0.1.0, 2026-12-13, and honestly early.** Never loaded in Resolume Arena or Avenue;
-never built on Windows (the workflows are the template's and have never run: the repo
+**v0.1.0, 2026-12-13, and honestly early.** Run in Resolume Arena 7.29.0 on macOS once
+(below); never in Avenue; never built on Windows (the workflows are the template's and have never run: the repo
 has no remote). A host-shaped loader (oxbow) reads both plugins' names, ids and types
 from the universal bundles and renders through them. Everything below was measured on
 macOS (Apple Silicon, Metal-backed OpenGL 4.1) at 640x360 and 320x180; the derivations
 and every number are in [AGENTS.md](AGENTS.md).
+
+### In Resolume Arena 7.29.0, on macOS (2026-12-13)
+
+Driven over Arena's REST API, judged from its own output (monitor snapshots at 1920x1080):
+
+- Both register (EY01 source, EY02 effect), with 25 and 31 parameters plus Arena's
+  Opacity on the Over; every default matches the harness. Arena's log shows no error
+  from either.
+- The default picture after 10 s matches the harness's: mean level 208.48 against
+  208.53, ink cover 19.4% against 19.2%.
+- With Speed, Evolve and Grain at 0 two frames are identical; two Resets are identical;
+  two identical runs are identical.
+- Speed keeps time at Arena's ~120 fps: from a Reset with Evolve 0, half speed for 4 s
+  lands within 0.6 levels of full speed for 2 s, and double speed for 1 s within 1.1,
+  while 30% more or less time moves it by 18.
+- Gust Sync follows Arena's tempo (a quarter-bar gust lands differently at 60 and 120
+  BPM). Every control changes Arena's output in its own context (the flow controls on
+  moving ink, Glow Radius with Glow, Trail while the ink moves; Trail 0 stops dead).
+- The Over on Resolume's `NoHopeJustFear_44.mov`: Mix 0 equals the same frame with the
+  effect bypassed in all 2,073,600 pixels; a paused clip with Clip Flow 0 moves nothing;
+  Clip Flow alone moves the ink along the clip; Motion Push gives 0, 0.87 and 2.24 at
+  0, 0.25 and 1 on the playing clip; Motion Lag keeps it drifting after a pause. Colour
+  By Clip on a card white in its top-left quarter lights ink there and nowhere else,
+  but for a 2-pixel spill of the soft dots along the quarter's edges.
+- **Fixed after that run:** with Motion Push on, turning Clip Scale stirred the ink on a
+  still clip (the re-blurred clip was taken for movement). A Clip Scale change now adds
+  no motion that frame; `--motion` checks it, and a negative puts the bug back.
+
+The offline harness:
 
 | Check | Measured |
 | --- | --- |
@@ -190,8 +219,8 @@ and every number are in [AGENTS.md](AGENTS.md).
 | `--contour` | 65536 tracers on the clip's flow alone keep their ψ within 2.5e-6 (bound 2.5e-5) |
 | `--flux` | flux through 400 segments equals ψ's change to 4.2e-9 (bound 3.1e-7) |
 | `--paint` | 178617 lit pixels on the quadrant card, 0 not the card's colour |
-| `--motion` | a still clip pushes exactly 0; the same push at 60, 118, 144 fps; the lag exp(−t/τ) |
-| `--negative` | 18 wrong models, all caught |
+| `--motion` | a still clip pushes exactly 0, also while Clip Scale turns; the same push at 60, 118, 144 fps; the lag exp(−t/τ) |
+| `--negative` | 19 wrong models, all caught |
 | `tools/mutate.sh` | 25 one-character mutants, all caught |
 | `tools/sweep.py` | 19 + 25 parameters, all live |
 | `--bench` | 1M at 1080p: 3.4 ms a frame (4.1 ms at Turbulence 1, 3.6 ms the Over, 4.8 ms at 4K); 4M: 16.3 ms |

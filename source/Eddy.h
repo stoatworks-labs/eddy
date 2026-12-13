@@ -53,6 +53,7 @@ enum TestFlag : int
 	kTestMotionPerFrame = 64,  ///< the Over's motion a frame (times 60), not a second
 	kTestClipFiltered   = 128, ///< the Over's Clip colour read filtered, off-centre
 	kTestClipGradient   = 256, ///< the Over: the clip's luma gradient as velocity
+	kTestScaleAsMotion  = 512, ///< the Over: a Clip Scale change counted as the clip moving
 };
 
 /**
@@ -199,6 +200,7 @@ private:
 	int lumaW = 0, lumaH = 0;
 	bool accFresh = true, accPaper = false;
 	bool lumaPrevValid = false;
+	double lumaPrevSigma = -1.0; ///< the blur (cells) lumaPrev was made with
 	double aspect = 16.0 / 9.0;
 
 	double owed        = 0.0;

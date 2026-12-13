@@ -263,8 +263,22 @@ int runMotion( const Perturb& perturb )
 			double stillWorst         = 0.0;
 			for( size_t i = 0; i < grid.size(); i += 2 )
 				stillWorst = std::max( stillWorst, std::fabs( static_cast< double >( grid[ i ] ) ) );
+			//Still, with Clip Scale turned and turned back: re-blurring the
+			//clip is not the clip moving, so M stays exactly 0.
+			double rescaleWorst = 0.0;
+			for( float scale : { 0.5f, 0.0f } )
+			{
+				rig.Set( PT_CLIP_SCALE, scale );
+				for( int f = 0; f < 2; ++f )//read every frame: with lag 0 a spike lasts one
+				{
+					rig.Render( 1 );
+					grid = rig.plugin.ReadClipPsiForTest( gw, gh );
+					for( size_t i = 0; i < grid.size(); i += 2 )
+						rescaleWorst = std::max( rescaleWorst, std::fabs( static_cast< double >( grid[ i ] ) ) );
+				}
+			}
 			//Moving.
-			rig.clip = [ & ]( double seconds ) { return squareClip( W, H, W * 0.2 + speed * ( seconds - 4.0 / fps ), side, L ); };
+			rig.clip = [ & ]( double seconds ) { return squareClip( W, H, W * 0.2 + speed * ( seconds - 8.0 / fps ), side, L ); };
 			rig.Render( static_cast< int >( fps * 0.5 ) );
 			grid = rig.plugin.ReadClipPsiForTest( gw, gh );
 			double sum = 0.0;
@@ -276,7 +290,7 @@ int runMotion( const Perturb& perturb )
 			rig.Set( PT_MOTION_LAG, ParamFromMotionLag( 0.3 ) );
 			const double lag  = MotionLagFromParam( ParamFromMotionLag( 0.3 ) );
 			const double stop = ( rig.frame - 1 ) / fps;
-			rig.clip          = [ & ]( double ) { return squareClip( W, H, W * 0.2 + speed * ( stop - 4.0 / fps ), side, L ); };
+			rig.clip          = [ & ]( double ) { return squareClip( W, H, W * 0.2 + speed * ( stop - 8.0 / fps ), side, L ); };
 			rig.Render( 1 );//the last motion, still at full weight with lag 0 -- now the stopped frame
 			grid = rig.plugin.ReadClipPsiForTest( gw, gh );
 			double m0 = 0.0;
@@ -289,10 +303,10 @@ int runMotion( const Perturb& perturb )
 			for( size_t i = 0; i < grid.size(); i += 2 )
 				m1 += std::fabs( static_cast< double >( grid[ i ] ) );
 			const double decay = m0 > 0.0 ? m1 / m0 : 0.0, want = std::exp( -n / fps / lag );
-			Check( stillWorst == 0.0 && within( std::fabs( mean - expect ), 0.02 * expect ) && within( std::fabs( decay - want ), 1.0e-4 * want + 1.0e-7 ),
-			       fmt( "%dx%d %3.0f fps: still M %.1e (bound 0); moving mean |M| %.5f luma/s, analytic %.5f (off %.2f%%, bound 2%%); after it stops, "
+			Check( stillWorst == 0.0 && rescaleWorst == 0.0 && within( std::fabs( mean - expect ), 0.02 * expect ) && within( std::fabs( decay - want ), 1.0e-4 * want + 1.0e-7 ),
+			       fmt( "%dx%d %3.0f fps: still M %.1e, with Clip Scale turned %.1e (bound 0); moving mean |M| %.5f luma/s, analytic %.5f (off %.2f%%, bound 2%%); after it stops, "
 			            "%.0f%% left at 0.5 s (exp(-0.5/0.3) = %.2f%%, bound 1e-4 relative)",
-			            W, H, fps, stillWorst, mean, expect, 100.0 * std::fabs( mean - expect ) / expect, 100.0 * decay, 100.0 * want ) );
+			            W, H, fps, stillWorst, rescaleWorst, mean, expect, 100.0 * std::fabs( mean - expect ) / expect, 100.0 * decay, 100.0 * want ) );
 		}
 	return 0;
 }

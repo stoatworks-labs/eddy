@@ -602,11 +602,17 @@ void EddyPlugin::UpdateMotion( const FFGLTextureStruct* input, double dt )
 		setFloat( s, "Flow", ClipFlowFromParam( params[ PT_CLIP_FLOW ] ) );
 		setFloat( s, "Push", MotionPushFromParam( params[ PT_MOTION_PUSH ] ) );
 		setInt( s, "Fresh", lumaPrevValid ? 0 : 1 );
+		//A new Clip Scale re-blurs the clip: the difference from last frame's
+		//blur is the knob, not the clip moving, so this frame adds no motion
+		//(the smoothed motion carries on decaying).
+		const bool rescaled = lumaPrevValid && sigma != lumaPrevSigma && ( testFlags & kTestScaleAsMotion ) == 0;
+		setInt( s, "Hold", rescaled ? 1 : 0 );
 		quad.Draw();
 		unbindUnits( 3 );
 	}
 	motionCur     = 1 - motionCur;
 	lumaPrevValid = true;
+	lumaPrevSigma = sigma;
 }
 
 //---------------------------------------------------------------------------

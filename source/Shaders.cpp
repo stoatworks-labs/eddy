@@ -739,6 +739,7 @@ uniform float Alpha;
 uniform float Flow;
 uniform float Push;
 uniform int Fresh;
+uniform int Hold;
 out vec4 fragColour;
 
 void main()
@@ -746,7 +747,7 @@ void main()
 	ivec2 c  = ivec2( gl_FragCoord.xy );
 	float L  = texelFetch( Luma, c, 0 ).r;
 	float m  = Fresh != 0 ? 0.0 : texelFetch( MotionOld, c, 0 ).r;
-	float D  = Fresh != 0 ? 0.0 : ( L - texelFetch( LumaPrev, c, 0 ).r ) * InvDt;
+	float D  = ( Fresh != 0 || Hold != 0 ) ? 0.0 : ( L - texelFetch( LumaPrev, c, 0 ).r ) * InvDt;
 	float mn = m + ( D - m ) * Alpha;
 	fragColour = vec4( mn, Flow * L + Push * mn, 0.0, 1.0 );
 }

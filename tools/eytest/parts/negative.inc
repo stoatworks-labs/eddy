@@ -31,6 +31,7 @@ int runNegative()
 	add( "liouville", runLiouville, []( Perturb& p ) { p.flags = kTestClipGradient; }, "the plugin: the clip's luma gradient as velocity" );
 	add( "motion", runMotion, []( Perturb& p ) { p.flags = kTestMotionPerFrame; }, "the plugin: the clip's motion a frame (x60), not a second" );
 	add( "motion", runMotion, []( Perturb& p ) { p.flags = kTestPerFrameClock; }, "the plugin: every frame 1/60 s (the motion and its lag)" );
+	add( "motion", runMotion, []( Perturb& p ) { p.flags = kTestScaleAsMotion; }, "the plugin: a Clip Scale change counted as the clip moving" );
 	add( "paint", runPaint, []( Perturb& p ) { p.flags = kTestClipFiltered; }, "the plugin: the clip's colour read filtered, half a pixel off" );
 	add( "mix0", runMix0, []( Perturb& p ) { p.mixSlack = 1.0 / 4096.0; }, "expect the clip 1/4096 brighter" );
 	add( "gust", runGust, []( Perturb& p ) { p.extraBars = 1; }, "expect the synced gusts a bar late" );

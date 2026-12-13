@@ -235,14 +235,16 @@ walls stay walls.
   fh²/s (bound 3.1e-7).
 - `--paint`: on the four-quadrant card, 178617 lit pixels at 640x360, 0 not the
   card's colour.
-- `--motion`: a still clip gives M = 0 exactly; a moving one 0.06667 luma/s
+- `--motion`: a still clip gives M = 0 exactly, also on the two frames after each
+  Clip Scale change (a new blur is not the clip moving: those frames hold D = 0); a moving one 0.06667 luma/s
   (analytic 0.06667) at 60, 118 and 144 fps; Motion Lag 0.3 s leaves 18.89% at
   0.5 s (exp(−0.5/0.3)).
-- `--negative`: 18 wrong models, each failing its check: gradient instead of
+- `--negative`: 19 wrong models, each failing its check: gradient instead of
   curl (div, liouville, contour); coarse finite differences (div); Euler (rk4);
   a per-frame clock (fps, trail, gust); un-normalised gain (count); no ramp
   (walls); the clip's luma gradient as velocity (contour, flux, liouville);
-  motion per frame and a per-frame motion clock (motion); filtered clip colour
+  motion per frame, a per-frame motion clock and a Clip Scale change counted as
+  motion (motion); filtered clip colour
   (paint); a mix0 and a sync expectation shifted (mix0, gust).
 - `tools/mutate.sh`: 25 one-character mutants of the shaders, Eddy.cpp and
   Model.cpp, each caught by its check.
@@ -270,7 +272,9 @@ walls stay walls.
 
 ## Assumed, not verified
 
-- That Resolume calls the plugin as oxbow does. Never loaded in Arena or Avenue.
+- That Resolume calls the plugin as oxbow does: checked in Arena 7.29.0 on macOS once
+  (2026-12-13, see the README's Status); Avenue, Windows and other Arena versions are
+  still assumed.
 - That Windows/MSVC builds: the workflows are copied from the template and have
   never run (no remote).
 - Sync from a real host's SetBeatInfo: only the harness's synthetic transport.
