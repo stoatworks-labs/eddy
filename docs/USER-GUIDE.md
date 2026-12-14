@@ -24,7 +24,10 @@ model seconds after the Reset, from the offline harness, not captured from Resol
 > control changes Arena's own output in its own context, Speed keeps time at Arena's ~120
 > fps, Gust Sync follows Arena's tempo, the Over at Mix 0 is the clip exactly, the clip's
 > shapes steer the ink, its movement stirs it, and Colour By Clip lands where the clip is.
-> On Windows the x64 build compiles, but it hasn't yet been loaded into Arena there.
+> On Windows, the release's x64 build passes the fleet's Arena gate in Arena 7.27.1 with
+> software rendering: both plugins load and register, every control is as declared, both
+> render, the controls move the picture, and Arena's log stays clean; nothing was timed on
+> Windows.
 > Everything else is measured offline on an Apple Silicon Mac, by a harness that drives the
 > plugins' own classes in a headless GL context: the flow's velocity against a
 > double-precision model and its divergence against zero, a flat wash of ink staying flat,

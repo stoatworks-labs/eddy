@@ -2,9 +2,9 @@
 
 > **AI-assisted project.** This codebase was created with [Claude](https://claude.com/claude-code)
 > (Anthropic), directed and reviewed by a human author. It has been run **once in
-> Resolume Arena 7.29.0 on macOS**, never in Avenue. The Windows build compiles in the
-> release workflow (first time, clean); it has not yet been loaded into Arena on Windows
-> (see [Status](#status)). Everything below is measured by an offline harness, `eytest`,
+> Resolume Arena 7.29.0 on macOS**, never in Avenue. On Windows, in Arena 7.27.1 on
+> software rendering (the fleet's gate, on the release's own x64 DLLs), both plugins load,
+> register and render, every control as declared (see [Status](#status)). Everything below is measured by an offline harness, `eytest`,
 > that drives the real plugin class through the same `ProcessOpenGL` a host calls, in a
 > headless GL context on a synthetic clock, at 640x360 and 320x180 on this Mac's GPU and
 > on Apple's software renderer, and by a host-shaped loader (oxbow) that reads both
@@ -28,6 +28,38 @@ clip and flows around its shapes.
 <sub>SW Eddy at its defaults: seven Drops of the Marbler inks on paper, 1M tracers,
 Walls, 30 model seconds after the Reset. Rendered by the plugin's offline harness
 (`eytest`), not captured from Resolume.</sub>
+
+<!-- downloads:start -->
+
+## Download
+
+**[v0.1.0](https://github.com/stoatworks-labs/eddy/releases/tag/v0.1.0)** — prebuilt for macOS and Windows. Pick your platform:
+
+<details>
+<summary><b>macOS</b> — Universal (Apple Silicon + Intel)</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| Universal (Apple Silicon + Intel) · .dmg disk image | [`eddy-0.1.0-macos-universal.dmg`](https://github.com/stoatworks-labs/eddy/releases/download/v0.1.0/eddy-0.1.0-macos-universal.dmg) | 482 KB |
+| Universal (Apple Silicon + Intel) · .zip archive | [`eddy-macos-universal.zip`](https://github.com/stoatworks-labs/eddy/releases/latest/download/eddy-macos-universal.zip) | 424 KB |
+
+</details>
+
+<details>
+<summary><b>Windows</b> — x64</summary>
+
+| Build | Download | Size |
+| --- | --- | --- |
+| x64 · .exe installer | [`eddy-0.1.0-windows-x86_64-setup.exe`](https://github.com/stoatworks-labs/eddy/releases/download/v0.1.0/eddy-0.1.0-windows-x86_64-setup.exe) | 262 KB |
+| x64 · .zip archive | [`eddy-windows-x86_64.zip`](https://github.com/stoatworks-labs/eddy/releases/latest/download/eddy-windows-x86_64.zip) | 253 KB |
+
+</details>
+
+All builds, checksums and release notes: [github.com/stoatworks-labs/eddy/releases](https://github.com/stoatworks-labs/eddy/releases).
+
+macOS builds are signed and notarised and open normally. The Windows builds are unsigned, so SmartScreen warns once.
+
+<!-- downloads:end -->
 
 ## The one idea
 
@@ -169,11 +201,26 @@ Palette and Hue are overridden by Colour By Clip.
 ## Status
 
 **v0.1.0, 2026-12-13, and honestly early.** Run in Resolume Arena 7.29.0 on macOS once
-(below); never in Avenue. Windows compiles in the release workflow (windows-2022, MSVC,
-GLEW from vcpkg) but has not yet been run in Arena. A host-shaped loader (oxbow) reads both plugins' names, ids and types
+(below); never in Avenue. On Windows, the release's own x64 DLLs pass the fleet's Arena
+gate in Arena 7.27.1 with software rendering (below); nothing was timed on Windows. A host-shaped loader (oxbow) reads both plugins' names, ids and types
 from the universal bundles and renders through them. Everything below was measured on
 macOS (Apple Silicon, Metal-backed OpenGL 4.1) at 640x360 and 320x180; the derivations
 and every number are in [AGENTS.md](AGENTS.md).
+
+### In Resolume Arena 7.27.1, on Windows (2026-12-14)
+
+The v0.1.0 release's own x64 DLLs (`eddy-windows-x86_64.zip`, built by release.yml on
+windows-2022 with MSVC), through the fleet's Arena gate (plugin-bench's arenaprobe, on a
+Windows VM with Mesa llvmpipe software rendering, 320x240 grabs): 15 checks passed, none
+failed, two skipped. Both plugins load and register as EY01 source and EY02 effect; all
+26 and 32 controls (33 with Arena's Opacity) arrive with the declared name, order, type,
+range and default; both render. 16 of the source's controls and 20 of the Over's move
+the picture, most of them held still first (Speed 0, Evolve 0, Grain 0, and Clip Flow 0
+on the Over) so the ink is bit-still; Gust Decay and Hue on the source, and Gust Sync,
+Gust Decay and Hue on the Over, read inconclusive against it, not dead. Seed (it acts at
+the next Reset) and the Over's motion controls (the gate's clip is a still) were
+skipped. Arena's log stays clean and Arena survives the run. Nothing on a Windows GPU,
+and nothing was timed.
 
 ### In Resolume Arena 7.29.0, on macOS (2026-12-13)
 

@@ -273,10 +273,13 @@ walls stay walls.
 ## Assumed, not verified
 
 - That Resolume calls the plugin as oxbow does: checked in Arena 7.29.0 on macOS once
-  (2026-12-13, see the README's Status); Avenue, Windows and other Arena versions are
-  still assumed.
+  (2026-12-13, see the README's Status), and in Arena 7.27.1 on Windows with software
+  rendering through the fleet's gate (2026-12-14, the release's own DLLs: 15 passed, 0
+  failed, 2 skipped); Avenue, a Windows GPU and other Arena versions are still assumed.
 - **Windows** compiles in release.yml (windows-2022, MSVC, GLEW from vcpkg; first time
-  clean, no warnings, 2026-12-13); the CMake's WIN32 branch is lorenz's.
+  clean, no warnings, 2026-12-13); the CMake's WIN32 branch is lorenz's. The shipped DLLs
+  passed plugin-bench's Arena gate (`arena/gate.sh eddy v0.1.0`, expect file
+  `arena/expect/eddy.json`) on win-lab, 2026-12-14.
 - Sync from a real host's SetBeatInfo: only the harness's synthetic transport.
 
 ## Would this hold on another rasteriser, at another raster?
