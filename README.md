@@ -61,6 +61,10 @@ macOS builds are signed and notarised and open normally. The Windows builds are 
 
 <!-- downloads:end -->
 
+## Video
+
+[![Eddy: marbled ink in a turbulent flow, for Resolume](docs/video-thumb.png)](https://www.youtube.com/watch?v=tBA3T-1xK2c)
+
 ## The one idea
 
 **Ink is a cloud of massless tracers carried by a velocity field that is the curl of a
